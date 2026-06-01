@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <!-- 微信/移动端核心适配标签 -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <title>六一儿童节快乐</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+        body {
+            min-height: 100vh;
+            /* 适配微信顶部状态栏 */
+            padding-top: env(safe-area-inset-top);
+            padding-bottom: env(safe-area-inset-bottom);
+            background: linear-gradient(135deg, #ffd1dc, #ffeaa7, #b8e994, #74b9ff);
+            background-size: 400% 400%;
+            animation: bgFlow 12s ease infinite;
+            overflow-x: hidden;
+            font-family: -apple-system, BlinkMacSystemFont, "Microsoft Yahei", sans-serif;
+        }
+        /* 背景流动动画 */
+        @keyframes bgFlow {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        /* 彩色飘落粒子 微信兼容 */
+        .particle {
+            position: fixed;
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            opacity: 0.9;
+            z-index: 1;
+            animation: drop 6s linear infinite;
+        }
+        @keyframes drop {
+            0% { transform: translateY(-10px) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(100vh) rotate(360deg); opacity: 0; }
+        }
+        /* 头部标题 */
+        .header {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            padding: 40px 15px 20px;
+        }
+        .main-title {
+            font-size: 2.5rem;
+            color: #ffffff;
+            text-shadow: 2px 2px 8px rgba(0,0,0,0.15);
+            animation: jump 1.8s ease-in-out infinite;
+        }
+        .sub-title {
+            font-size: 1.2rem;
+            color: #fff;
+            margin-top: 12px;
+            text-shadow: 1px 1px 4px rgba(0,0,0,0.1);
+        }
+        @keyframes jump {
+            0%,100% { transform: translateY(0); }
+            50% { transform: translateY(-8px); }
+        }
+        /* 祝福卡片 */
+        .card {
+            width: 92%;
+            margin: 30px auto;
+            background: rgba(255,255,255,0.92);
+            border-radius: 20px;
+            padding: 25px 20px;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.08);
+            position: relative;
+            z-index: 2;
+        }
+        .card h3 {
+            color: #ff6b81;
+            font-size: 1.4rem;
+            text-align: center;
+            margin-bottom: 15px;
+        }
+        .card p {
+            color: #555;
+            font-size: 1rem;
+            line-height: 1.8;
+            text-align: center;
+        }
+        /* 互动按钮区 */
+        .btn-wrap {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            padding: 20px 10px;
+            position: relative;
+            z-index: 2;
+        }
+        .btn {
+            padding: 12px 28px;
+            border: none;
+            border-radius: 50px;
+            font-size: 1rem;
+            color: #fff;
+            cursor: pointer;
+            transition: all 0.2s;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        .btn1 { background: #ff7979; }
+        .btn2 { background: #70a1ff; }
+        .btn3 { background: #78e08f; }
+        .btn:active {
+            transform: scale(0.96);
+        }
+        /* 底部文案 */
+        .footer {
+            text-align: center;
+            padding: 30px 15px;
+            color: #fff;
+            font-size: 0.9rem;
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.1);
+        }
+    </style>
+</head>
+<body>
+    <!-- 标题区域 -->
+    <div class="header">
+        <h1 class="main-title">六一儿童节 🎈</h1>
+        <p class="sub-title">保持童心，永远快乐</p>
+    </div>
+
+    <!-- 祝福卡片 -->
+    <div class="card">
+        <h3>童心未泯 一切皆甜</h3>
+        <p>愿你永远拥有纯粹的快乐<br>眼里有光，心中有爱<br>六一儿童节，岁岁欢喜，无忧无虑</p>
+    </div>
+
+    <!-- 互动按钮 -->
+    <div class="btn-wrap">
+        <button class="btn btn1" onclick="alert('童心永驻，快乐加倍！😊')">送祝福</button>
+        <button class="btn btn2" onclick="alert('宝宝愿你被温柔与美好包围✨')">许心愿</button>
+        <button class="btn btn3" onclick="alert('向小朋友，六一快乐，天天开心🥳')">收惊喜</button>
+    </div>
+
+    <!-- 底部 -->
+    <div class="footer">
+        专属六一 · 仪式感满满
+    </div>
+
+    <script>
+        // 微信端生成彩色飘落粒子
+        const colors = ['#ff6b81','#70a1ff','#78e08f','#feca57','#a29bfe','#fd79a8'];
+        function createParticle() {
+            const p = document.createElement('div');
+            p.className = 'particle';
+            // 随机颜色、位置、大小、动画时长
+            p.style.background = colors[Math.floor(Math.random()*colors.length)];
+            p.style.left = Math.random() * 100 + 'vw';
+            p.style.animationDuration = (Math.random() * 4 + 3) + 's';
+            document.body.appendChild(p);
+            // 粒子落地后移除，避免页面卡顿
+            setTimeout(()=>{
+                p.remove();
+            },7000);
+        }
+        // 定时生成粒子
+        setInterval(createParticle, 200);
+    </script>
+</body>
+</html>
